@@ -156,7 +156,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             speak("Yes. How can I help?")
             return
         }
-        when {
+        command.contains("flashlight") ||
+command.contains("torch") ||
+command.contains("senter") -> setTorch(true)
             command.contains("youtube") -> openApp("com.google.android.youtube", "YouTube")
             command.contains("whatsapp") -> openApp("com.whatsapp", "WhatsApp")
             command.contains("chrome") || command.contains("browser") -> openApp("com.android.chrome", "Chrome")
