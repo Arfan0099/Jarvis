@@ -145,7 +145,11 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         val phrase = raw.lowercase(Locale.US).trim()
         if (phrase.isBlank()) return
         status.text = "HEARD: $raw"
-        val wake = phrase.contains("hey jarvis") || phrase.startsWith("jarvis")
+        val wake = phrase.contains("hey jarvis") ||
+    phrase.startsWith("jarvis") ||
+    phrase.contains("flashlight") ||
+    phrase.contains("torch") ||
+    phrase.contains("senter")
         if (!wake) return
         val command = phrase.replace("hey jarvis", "").replaceFirst(Regex("^jarvis"), "").trim()
         if (command.isBlank()) {
